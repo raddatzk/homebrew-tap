@@ -1,0 +1,68 @@
+class Sshvault < Formula
+  desc "SSH agent with an encrypted iCloud Drive vault and Touch ID approval"
+  homepage "https://github.com/raddatzk/sshvault"
+  url "https://github.com/raddatzk/sshvault/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "cedf4fd9b4efb3f191c80e32933494e21eb6f46124ad6eb0909af984d9b628be"
+  license "MIT"
+  head "https://github.com/raddatzk/sshvault.git", branch: "main"
+
+  depends_on "go" => :build
+  depends_on arch: :arm64
+  depends_on :macos
+
+  def install
+    ldflags = "-s -w -X main.version=#{version}"
+    system "go", "build", "-trimpath", "-ldflags", ldflags, "-o", buildpath/"sshvault", "./cmd/sshvault"
+    # SwiftPM's own sandbox cannot run inside Homebrew's build sandbox.
+    system "swift", "build", "--disable-sandbox", "-c", "release", "--package-path", "se"
+
+    # Both binaries side by side: sshvault only uses the helper next to its real path.
+    libexec.install "sshvault", "se/.build/release/sshvault-se"
+    # Ad-hoc signature with hardened runtime and no entitlements (DESIGN.md, M0): without
+    # get-task-allow no other process of the user can read the agent's memory.
+    %w[sshvault sshvault-se].each do |b|
+      system "codesign", "--force", "--sign", "-", "--options", "runtime", "--identifier", b, libexec/b
+    end
+    bin.install_symlink libexec/"sshvault"
+  end
+
+  service do
+    run [opt_bin/"sshvault", "agent"]
+    keep_alive successful_exit: false
+    process_type :interactive
+    log_path var/"log/sshvault.log"
+    error_log_path var/"log/sshvault.log"
+  end
+
+  def caveats
+    <<~EOS
+      Set up this Mac (Touch ID dialogs will appear):
+        sshvault init                 # first Mac: new vault in iCloud Drive
+        sshvault pair                 # or: join an existing vault from another Mac
+        sshvault recover              # or: join with the recovery passphrase
+        sshvault recovery setup       # once per vault
+
+      Start the agent at login:
+        brew services start sshvault
+
+      Socket path without spaces for ~/.ssh/config:
+        ln -sfn "$HOME/Library/Application Support/sshvault/agent.sock" ~/.ssh/sshvault.sock
+
+      Add at the very top of ~/.ssh/config:
+        Include ~/.ssh/sshvault/config
+      and, to use sshvault for all hosts, under "Host *":
+        IdentityAgent ~/.ssh/sshvault.sock
+    EOS
+  end
+
+  test do
+    assert_match "sshvault #{version}", shell_output("#{bin}/sshvault version")
+    # The helper must sit next to the real binary and carry its signature.
+    system "codesign", "--verify", libexec/"sshvault-se"
+    system "codesign", "--verify", libexec/"sshvault"
+    # Without a vault the CLI must fail cleanly, not crash.
+    ENV["SSHVAULT_HOME"] = testpath/"home"
+    ENV["SSHVAULT_VAULT"] = testpath/"vault"
+    assert_match "sshvault init", shell_output("#{bin}/sshvault status 2>&1", 1)
+  end
+end
