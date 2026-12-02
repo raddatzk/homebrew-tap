@@ -1,6 +1,6 @@
 cask "sshvault" do
-  version "0.2.0"
-  sha256 "1fd731386ef4925ad868d433ffb24855d4c6b1ba03deecb862c259c4c24462f5"
+  version "0.3.0"
+  sha256 "d3076093d573f65dbc550d85b65d29fef0371ed69b5ddc479f34ed19e61526d6"
 
   url "https://github.com/raddatzk/sshvault/releases/download/v#{version}/sshvault-#{version}.zip"
   name "sshvault"
