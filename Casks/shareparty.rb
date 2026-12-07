@@ -1,6 +1,6 @@
 cask "shareparty" do
-  version "0.3.3"
-  sha256 "79d5e770e0491b86a323a9605e0071316eb304bc519fbb3dcc320ce7c9a1a374"
+  version "0.3.4"
+  sha256 "3fd9db74615c50ae76d2d94168ed2e4bc7b25a35b33fdb142551bb1453b5afbb"
 
   url "https://github.com/raddatzk/shareparty/releases/download/v#{version}/shareparty-#{version}.zip"
   name "shareparty"
