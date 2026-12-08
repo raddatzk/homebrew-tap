@@ -1,6 +1,6 @@
 cask "shareparty" do
-  version "0.3.6"
-  sha256 "bb04bd9111eb4874d37316ecb9a0d5c67199a91a4e5d04c9438dfb5d2a0dfcb7"
+  version "0.3.7"
+  sha256 "6255a54c6539a7612d97f78ac9692cb4eda18c681b2944099c61b7a13e3f9c2b"
 
   url "https://github.com/raddatzk/shareparty/releases/download/v#{version}/shareparty-#{version}.zip"
   name "shareparty"
@@ -15,10 +15,11 @@ cask "shareparty" do
   # brew runs uninstall on upgrades too; quit the app so the new bundle is not replaced underneath it.
   uninstall quit: "me.raddatz.shareparty"
 
-  # Kept on purpose otherwise: the activity database and uploaded files. The login password and the
-  # local CA live in the login keychain and are not removed here.
+  # Kept on purpose otherwise: the activity database and uploaded files. The secrets (password hash,
+  # local CA, content key) live in the Keychain, readable only by shareparty, and are not removed here.
   zap trash: [
     "~/Library/Application Support/shareparty",
+    "~/Library/Group Containers/group.me.raddatz.shareparty",
     "~/Library/Logs/shareparty",
   ]
 
@@ -27,6 +28,7 @@ cask "shareparty" do
     password, then open the shown address in a browser on your other device. The
     first time a device connects, allow incoming connections if macOS asks.
 
-    The password and the local CA are stored in your login keychain.
+    The password and the local CA are kept in the Keychain, readable only by
+    shareparty. An upgrade quits the app; start it again from Launchpad.
   EOS
 end
