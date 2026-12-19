@@ -1,12 +1,14 @@
 cask "shareparty" do
-  version "0.3.10"
-  sha256 "904f70b154006da5e698fc65e87c14699cb32cdb536c1b6de52be8cf7918a633"
+  version "1.0.0"
+  sha256 "ee30a11a2e7e2d2f5444c987ecdadaca257c00377b6d3b63c33d21b6d8e8843d"
 
   url "https://github.com/raddatzk/shareparty/releases/download/v#{version}/shareparty-#{version}.zip"
   name "shareparty"
   desc "Menu bar hub to exchange files and text with other devices over a local HTTPS web UI"
   homepage "https://github.com/raddatzk/shareparty"
 
+  # The app updates itself with Sparkle; `brew upgrade` leaves it alone unless --greedy.
+  auto_updates true
   # arm64 only, like the release build. The app itself requires macOS 26 (LSMinimumSystemVersion).
   depends_on arch: :arm64
 
@@ -19,6 +21,7 @@ cask "shareparty" do
   # local CA, content key) live in the Keychain, readable only by shareparty, and are not removed here.
   zap trash: [
     "~/Library/Application Support/shareparty",
+    "~/Library/Caches/me.raddatz.shareparty", # Sparkle's downloaded updates
     "~/Library/Group Containers/group.me.raddatz.shareparty",
     "~/Library/Logs/shareparty",
   ]
