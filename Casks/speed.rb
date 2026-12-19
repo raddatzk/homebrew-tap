@@ -1,6 +1,6 @@
 cask "speed" do
-  version "0.1.0"
-  sha256 "a73b618601e09e5d538f27481a1f632e87b7295bbb1f9ccd525f75ab8c9cfe5d"
+  version "0.1.1"
+  sha256 "3770c3825acfafb2c710cb86e4b672045ce1ab0c39585df4625c06fa7e8870cd"
 
   url "https://github.com/raddatzk/speed/releases/download/v#{version}/speed-#{version}.zip"
   name "speed"
