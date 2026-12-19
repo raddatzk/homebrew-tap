@@ -1,12 +1,14 @@
 cask "sshvault" do
-  version "0.11.0"
-  sha256 "034cd0e9b05b305e62816f38fc679deb73831b5862eebb638ceb59007c42c0fe"
+  version "1.0.0"
+  sha256 "4f45261dd7ec4dde8c6bad415fe38cc36ab51b2b5621048b76c03f467991ce8b"
 
   url "https://github.com/raddatzk/sshvault/releases/download/v#{version}/sshvault-#{version}.zip"
   name "sshvault"
   desc "SSH agent with an encrypted iCloud Drive vault and Touch ID approval"
   homepage "https://github.com/raddatzk/sshvault"
 
+  # The app updates itself with Sparkle; `brew upgrade` leaves it alone unless --greedy.
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
