@@ -1,6 +1,6 @@
 cask "pep" do
-  version "0.2.0"
-  sha256 "2e4b21c348581643ea00c72a2df79d263fd87ec9febd88b43bc683e8c2c646dc"
+  version "0.3.0"
+  sha256 "1684c05daa1038531565bd56ad853a56438a028b7dbcc54f45ee083515e412cd"
 
   url "https://github.com/raddatzk/pep/releases/download/v#{version}/pep-#{version}.zip"
   name "pep"
