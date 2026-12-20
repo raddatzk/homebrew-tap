@@ -1,6 +1,6 @@
 cask "tapboard" do
-  version "1.0.2"
-  sha256 "1e6212c4317a377ed3123c5f36c13a1a6340453c41f4061a7281f4ebbb8da259"
+  version "1.1.0"
+  sha256 "b17debdb1f352854b5672452af431431287b295ce6181c5de776146d621817f9"
 
   url "https://github.com/raddatzk/tapboard/releases/download/v#{version}/tapboard-#{version}.zip"
   name "tapboard"
