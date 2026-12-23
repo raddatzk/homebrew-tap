@@ -1,6 +1,6 @@
 cask "sshvault" do
-  version "1.2.2"
-  sha256 "e37c665bd0dc5dd0fe824c668286f5d4636d6b8c8cc9df7f8ce48d03360e3931"
+  version "1.3.0"
+  sha256 "5b86a6d0b0cd0c4122851e2cbc54933e431069b3f5f65463d1974dd662aabb19"
 
   url "https://github.com/raddatzk/sshvault/releases/download/v#{version}/sshvault-#{version}.zip"
   name "sshvault"
@@ -10,7 +10,7 @@ cask "sshvault" do
   # The app updates itself with Sparkle; `brew upgrade` leaves it alone unless --greedy.
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: :sonoma
+  depends_on macos: :tahoe
 
   app "sshvault.app"
   # The CLI from inside the app; it finds its helper next to its real path.
@@ -44,7 +44,7 @@ cask "sshvault" do
 
   caveats <<~EOS
     Open sshvault and set up this Mac (new vault, join from another Mac, or the
-    recovery passphrase), then turn on Settings → Agent → "Run the agent at login".
+    recovery passphrase), then switch on the agent in the menu bar popover.
     Add at the very top of ~/.ssh/config:
       Include ~/.ssh/sshvault/config
 
