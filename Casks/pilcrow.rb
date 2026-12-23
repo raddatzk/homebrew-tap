@@ -1,6 +1,6 @@
 cask "pilcrow" do
-  version "1.0.0"
-  sha256 "83ead4ba30c3d8fe4148904bfa8ea5be05e5cb6a8dac643ff565f4f084bf1092"
+  version "1.1.0"
+  sha256 "b3c6fc7694dfebd131d4865c092ef5bd4e6f05cdc6e0fc7687d1a320c11b9ff4"
 
   url "https://github.com/raddatzk/pilcrow/releases/download/v#{version}/pilcrow-#{version}.zip"
   name "pilcrow"
