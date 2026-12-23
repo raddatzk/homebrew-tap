@@ -1,8 +1,8 @@
 class Sshvault < Formula
   desc "SSH agent with an encrypted iCloud Drive vault and Touch ID approval"
   homepage "https://github.com/raddatzk/sshvault"
-  url "https://github.com/raddatzk/sshvault/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "bb9cb010a1fe59b586c368fc9a9c429ee39fc516edfb79f412771e22228f90ca"
+  url "https://github.com/raddatzk/sshvault/archive/refs/tags/v1.3.1.tar.gz"
+  sha256 "c6f3dfb214e1def24f36996f04051cc0bd017ea0d0bcd5fda14829171497c564"
   license "MIT"
   head "https://github.com/raddatzk/sshvault.git", branch: "main"
 
